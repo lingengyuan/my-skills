@@ -11,4 +11,4 @@ description: 撰写和修订工程技术文档（技术方案、详细设计、�
 4. **面向读者，去底层细节**：改动范围写到模块、文件或函数级即可，不写代码行号和变量/内存等底层实现；写清事务边界、具体取值、变更顺序与回滚、具体测试用例。
 5. **按需删改模板**：仅审查时列问题；修订基于最新版本局部改，模板章节无内容直接删节或改名。
 6. **清理防御性内容**：完成技术文档编写后，审查文档内容，去除防御性内容，仅用户明确要求时才保留。
-7. **数据库 / SQL / Batch 性能优化飞书文档**：套用 [`references/oracle-tuning-feishu-template.md`](references/oracle-tuning-feishu-template.md)（6 节标准结构，含影响范围、前后性能对比口径、只读复核 SQL 与 XML 发布门禁）。
+7. **数据库 / SQL / Batch 性能优化飞书文档**：套用 [`references/oracle-tuning-feishu-template.md`](references/oracle-tuning-feishu-template.md)（6 节标准结构 + 涉及代码改写时必写第 7 节「改动代码明细与语义等价性审查」，含影响范围、前后性能对比口径、只读复核 SQL 与 XML 发布门禁）。
