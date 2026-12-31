@@ -48,7 +48,7 @@
   - 列：指标 / `SQL_ID` ｜ 优化前（基线 / 故障） ｜ 优化后（实测） ｜ 变化幅度（降幅 % / 提速倍数）。
 - **多日稳态对账与对象健康度**：
   - 逐日/逐次对账表（区分有无并发撞车、业务量变化）。
-  - 对象健康度核验（索引 `VALID/VISIBLE/DEGREE=1`、SPM/Patch 命中、高水位与统计信息状态）及剩余待办。
+  - 对象健康度核验（索引 `VALID/VISIBLE/DEGREE=1`、SPM/Patch 命中、高水位与统计信息状态；注意 `TRUNCATE ... REUSE STORAGE` 会保留已分配 extent，验效需用 `DBMS_SPACE.UNUSED_SPACE` 查真实 HWM 或空表 `COUNT(*)` 的 `V$SQL.BUFFER_GETS`，不要用 `DBA_SEGMENTS.BLOCKS` 判断）及剩余待办。
 
 ### 6. 证据与复核 SQL 附录
 - **6.1 现场诊断 SQL**：单条只读 `WITH` / `UNION ALL` SQL，可直接复制在生产库执行，禁用尖括号占位符。
